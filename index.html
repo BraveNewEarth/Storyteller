@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From Airstream to AI — Bruce Weaver</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+      --dark: #0a0a0a;
+      --surface: #141414;
+      --surface-hover: #1a1a1a;
+      --cream: #f0ece4;
+      --warm: #faf6f0;
+      --rust: #a0522d;
+      --ember: #c46a2e;
+      --moss: #2a6041;
+      --deep-moss: #1a3d2a;
+      --gold: #c9982e;
+      --stone: #8b9098;
+      --red-alert: #b91c1c;
+      --border: rgba(240, 236, 228, 0.08)
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--dark);
+      color: var(--cream);
+      line-height: 1.75;
+      font-size: 16.5px;
+      -webkit-font-smoothing: antialiased
+    }
+
+    .hero {
+      min-height: 100vh;
+      background: var(--dark);
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 30px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(ellipse at 30% 50%, rgba(42, 96, 65, 0.15) 0%, transparent 50%), radial-gradient(ellipse at 70% 30%, rgba(160, 82, 45, 0.1) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(201, 152, 46, 0.08) 0%, transparent 40%);
+      animation: drift 20s ease-in-out infinite alternate
+    }
+
+    @keyframes drift {
+      0% {
+        transform: translate(0, 0) rotate(0deg)
+      }
+
+      100% {
+        transform: translate(-2%, 1%) rotate(1deg)
+      }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 800px
+    }
+
+    .hero-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75em;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      opacity: 0.9
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: clamp(2.8em, 7vw, 5em);
+      font-weight: 400;
+      line-height: 1.08;
+      margin-bottom: 10px
+    }
+
+    .hero h1 .accent {
+      color: var(--gold)
+    }
+
+    .hero h1 .dim {
+      opacity: 0.4
+    }
+
+    .hero-sub {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.2em;
+      color: rgba(247, 244, 239, 0.55);
+      margin-top: 20px;
+      max-width: 600px;
+      line-height: 1.6
+    }
+
+    .hero-contact {
+      margin-top: 40px;
+      font-size: 0.85em;
+      color: rgba(247, 244, 239, 0.4);
+      letter-spacing: 0.06em
+    }
+
+    .hero-contact a {
+      color: var(--gold);
+      text-decoration: none
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.7em;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(247, 244, 239, 0.25);
+      animation: pulse 2s ease-in-out infinite
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 0.25
+      }
+
+      50% {
+        opacity: 0.6
+      }
+    }
+
+    .content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 28px
+    }
+
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .section:last-child {
+      border-bottom: none
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.9em;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 24px;
+      line-height: 1.2
+    }
+
+    h3 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.25em;
+      font-weight: 400;
+      color: var(--gold);
+      margin-bottom: 10px;
+      margin-top: 32px
+    }
+
+    p {
+      margin-bottom: 16px
+    }
+
+    strong {
+      font-weight: 600
+    }
+
+    a {
+      color: var(--gold)
+    }
+
+    .alert-strip {
+      background: var(--surface);
+      color: var(--cream);
+      padding: 48px 28px;
+      text-align: center;
+      border-top: 1px solid rgba(240, 236, 228, 0.06);
+      border-bottom: 1px solid rgba(240, 236, 228, 0.06)
+    }
+
+    .alert-strip .alert-inner {
+      max-width: 720px;
+      margin: 0 auto
+    }
+
+    .alert-flag {
+      display: inline-block;
+      background: var(--red-alert);
+      color: white;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7em;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 3px;
+      margin-bottom: 20px
+    }
+
+    .alert-headline {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.6em;
+      line-height: 1.3;
+      margin-bottom: 16px
+    }
+
+    .alert-body {
+      font-size: 0.95em;
+      color: rgba(247, 244, 239, 0.7);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.8
+    }
+
+    .alert-body a {
+      color: var(--gold)
+    }
+
+    .origin-block {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 36px;
+      margin: 28px 0;
+      position: relative;
+      border-left: 3px solid var(--gold)
+    }
+
+    .origin-block::before {
+      content: '\201C';
+      font-family: 'DM Serif Display', serif;
+      font-size: 6em;
+      color: var(--gold);
+      opacity: 0.25;
+      position: absolute;
+      top: -10px;
+      left: 16px;
+      line-height: 1
+    }
+
+    .won-block {
+      background: var(--gold);
+      color: var(--dark);
+      border-radius: 12px;
+      padding: 36px 40px;
+      margin: 32px 0;
+      text-align: center
+    }
+
+    .won-block .big {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.6em;
+      color: var(--dark);
+      margin-bottom: 10px
+    }
+
+    .won-block p {
+      color: #ffffff;
+      margin-bottom: 0
+    }
+
+    .tl {
+      margin: 20px 0
+    }
+
+    .tl-item {
+      padding: 24px 0 24px 32px;
+      border-left: 2px solid rgba(201, 152, 46, 0.25);
+      position: relative
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 30px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold)
+    }
+
+    .tl-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72em;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px
+    }
+
+    .tl-title {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.15em;
+      margin-bottom: 10px;
+      color: var(--cream)
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 28px 0
+    }
+
+    .stat {
+      background: var(--surface);
+      color: var(--cream);
+      border-radius: 10px;
+      padding: 20px 16px;
+      text-align: center;
+      border: 1px solid rgba(240, 236, 228, 0.06)
+    }
+
+    .stat .num {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 2.2em;
+      color: var(--gold);
+      line-height: 1
+    }
+
+    .stat .lbl {
+      font-size: 0.72em;
+      color: rgba(247, 244, 239, 0.55);
+      margin-top: 6px;
+      line-height: 1.4
+    }
+
+    .offer {
+      border: 1px solid rgba(240, 236, 228, 0.1);
+      border-radius: 10px;
+      padding: 28px 28px 28px 32px;
+      margin: 16px 0;
+      background: var(--surface);
+      position: relative;
+      transition: all 0.25s ease
+    }
+
+    .offer:hover {
+      box-shadow: 0 6px 24px rgba(201, 152, 46, 0.08);
+      border-color: rgba(201, 152, 46, 0.2);
+      background: var(--surface-hover)
+    }
+
+    .offer::before {
+      content: attr(data-num);
+      position: absolute;
+      top: 24px;
+      left: -14px;
+      background: var(--gold);
+      color: var(--dark);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7em;
+      font-weight: 500;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .offer h4 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.1em;
+      font-weight: 400;
+      margin-bottom: 8px;
+      color: var(--cream)
+    }
+
+    .offer p {
+      font-size: 0.92em;
+      margin-bottom: 0;
+      color: rgba(240, 236, 228, 0.65)
+    }
+
+    .ask {
+      background: var(--surface);
+      color: var(--cream);
+      border-radius: 12px;
+      padding: 36px;
+      margin: 20px 0;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(240, 236, 228, 0.06)
+    }
+
+    .ask::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--gold)
+    }
+
+    .ask h4 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.2em;
+      color: var(--gold);
+      margin-bottom: 12px
+    }
+
+    .ask p {
+      color: rgba(240, 236, 228, 0.8)
+    }
+
+    .pull {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.4em;
+      color: var(--gold);
+      text-align: center;
+      padding: 40px 20px;
+      line-height: 1.45;
+      margin: 20px 0
+    }
+
+    .eco-showcase {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 36px;
+      margin: 28px 0;
+      border: 1px solid rgba(240, 236, 228, 0.06)
+    }
+
+    .eco-showcase h4 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.2em;
+      margin-bottom: 16px;
+      color: var(--gold)
+    }
+
+    .eco-chars {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 16px 0
+    }
+
+    .eco-char {
+      background: var(--surface-hover);
+      border-radius: 8px;
+      padding: 12px 16px;
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+      font-size: 0.82em;
+      border: 1px solid rgba(240, 236, 228, 0.06)
+    }
+
+    .eco-char .name {
+      font-weight: 600;
+      color: var(--gold)
+    }
+
+    .eco-char .role {
+      color: var(--stone);
+      font-size: 0.9em
+    }
+
+    .work-showcase {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 36px;
+      margin: 32px 0;
+      border: 1px solid rgba(240, 236, 228, 0.06)
+    }
+
+    .work-showcase h4 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.15em;
+      color: var(--gold);
+      margin-bottom: 20px
+    }
+
+    .work-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .work-link {
+      display: inline-block;
+      border: 1px solid rgba(247, 244, 239, 0.15);
+      color: var(--cream);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.88em;
+      text-decoration: none;
+      transition: all 0.2s;
+      letter-spacing: 0.01em
+    }
+
+    .work-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201, 152, 46, 0.08)
+    }
+
+    .work-link span {
+      font-size: 0.75em;
+      color: var(--stone);
+      display: block;
+      margin-top: 2px
+    }
+
+    .footer {
+      background: var(--dark);
+      color: var(--cream);
+      text-align: center;
+      padding: 50px 28px 40px
+    }
+
+    .footer .name {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.8em;
+      margin-bottom: 4px
+    }
+
+    .footer .roles {
+      font-size: 0.85em;
+      color: rgba(247, 244, 239, 0.4);
+      letter-spacing: 0.08em;
+      margin-bottom: 14px
+    }
+
+    .footer .contact-line {
+      font-size: 0.9em;
+      color: rgba(247, 244, 239, 0.55)
+    }
+
+    .footer .contact-line a {
+      color: var(--gold);
+      text-decoration: none
+    }
+
+    .footer .sign-off {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-style: italic;
+      font-size: 0.85em;
+      color: #ffffff;
+      margin-top: 24px
+    }
+
+    @media(max-width:640px) {
+      .stat-row {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .eco-chars {
+        flex-direction: column
+      }
+
+      .hero h1 {
+        font-size: 2.6em
+      }
+
+      .section {
+        padding: 44px 0
+      }
+
+      .work-links {
+        flex-direction: column
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">A Proposal for Maine Media Workshops + College</div>
+      <h1>From <span class="accent">Airstream</span><br><span class="dim">to</span> <span class="accent">AI</span></h1>
+      <div class="hero-sub">To the storytellers, the makers, the ones who have spent 50 years teaching the world to see
+        &mdash; and the question of who will teach the world to see next.</div>
+      <div class="hero-contact">
+        Bruce Weaver &nbsp;&bull;&nbsp; <a href="mailto:dharmadogpictures@gmail.com">dharmadogpictures@gmail.com</a>
+        &nbsp;&bull;&nbsp; (541) 630-0049
+      </div>
+    </div>
+    <div class="scroll-hint">&darr; &nbsp; scroll &nbsp; &darr;</div>
+  </div>
+
+  <div class="alert-strip">
+    <div class="alert-inner">
+      <div class="alert-flag">February 14, 2026 &mdash; Reuters</div>
+      <div class="alert-headline">An AI film school called <a href="https://curiousrefuge.com/" target="_blank"
+          rel="noopener" style="color:var(--gold)">Curious Refuge</a> has trained 10,000 students &mdash; 95% of them
+        Hollywood professionals &mdash; in AI-powered filmmaking.</div>
+      <div class="alert-body">
+        USC's Entertainment Technology Center called AI education <em>"the single biggest opportunity in AI right
+          now."</em> Curious Refuge is now a <a
+          href="https://www.reuters.com/business/media-telecom/ai-film-school-trains-next-generation-hollywood-moviemakers-2026-02-14/"
+          target="_blank" rel="noopener">talent pipeline for AI-native studios</a>. Meanwhile, a search of
+        mainemedia.edu returns zero results for "AI," "artificial intelligence," or "generative."<br><br>
+        <strong style="color:var(--gold)">The next 50 years of Maine Media start with what happens in the next 12
+          months.</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="section">
+      <h2>The Airstream</h2>
+      <p>Before there was a smartphone in every pocket, before anyone had heard the words "generative AI," before I had
+        won anything or managed anything or built anything of consequence &mdash; there was a gutted Airstream trailer
+        parked in Prescott, Arizona.</p>
+      <p>I was broke. I was obsessed. And I had an idea I could not let go of.</p>
+      <p>I tore the guts out of that trailer &mdash; the cabinets, the upholstery, the little table where someone else's
+        family had eaten road-trip sandwiches &mdash; and I rebuilt it into something that did not have a name yet. Part
+        gaming pod. Part editing bay. Part creative war room. This was the late 1990s, when the web was barely a thing
+        and "maker space" was not yet a word. But that is exactly what it was. I wired it for internet when most people
+        were still on dial-up. I built it into a studio for one purpose: my scholarship submission for Vancouver Film
+        School.</p>
+      <div class="origin-block">
+        <p>I had already submitted twice. Second place the first time. Top five the second. Most people would have moved
+          on. But the Airstream was never about being practical. It was about the same thing that has driven every
+          decision I have made since I was eight years old, dreaming of atomic plumes rising over Missouri and knowing
+          &mdash; in my bones &mdash; that the world needed a different story.</p>
+      </div>
+      <div class="won-block">
+        <div class="big">The third time, I won. Full scholarship.</div>
+        <p>That Airstream was my first studio. And in many ways, I have never left it. Every property I have managed,
+          every documentary I have shot, every AI tool I have tested &mdash; I am still that guy in the trailer, tearing
+          things apart to see how they work, rebuilding them into something that tells a story.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Why I Am Writing to You</h2>
+      <p>I am not writing to apply for a posted position. I am writing because your institution has spent half a century
+        at the frontier of visual storytelling, and I believe the next frontier is arriving faster than most
+        institutions are prepared for.</p>
+      <p><a href="https://curiousrefuge.com/" target="_blank" rel="noopener">Curious Refuge</a> launched in May 2023 and
+        already has 10,000 students. They are now a <a
+          href="https://www.reuters.com/business/media-telecom/ai-film-school-trains-next-generation-hollywood-moviemakers-2026-02-14/"
+          target="_blank" rel="noopener">talent pipeline for AI-native production studios</a>. USC calls AI education
+        the single biggest opportunity in the field right now. And two days ago, Reuters ran a story about Hollywood
+        professionals who cannot get hired without machine learning on their resume.</p>
+      <p>Maine Media has something Curious Refuge never will: <strong>50 years of storytelling authority, a 20-acre
+          campus, and a community of artists who trust you.</strong> But authority alone does not survive a paradigm
+        shift. Relevance does.</p>
+      <p>I want to help you stay both.</p>
+    </div>
+
+    <div class="section">
+      <h2>The Arc</h2>
+      <div class="tl">
+        <div class="tl-item">
+          <div class="tl-tag">The Airstream &amp; VFS &mdash; Late 90s&ndash;2003</div>
+          <div class="tl-title">Where It Started</div>
+          <p>Gutted an Airstream trailer into a creative hub and gaming pod. Built my VFS scholarship application from
+            inside it. Won on the third attempt. Graduated with honors in digital cinematography and interactive media.
+            The Airstream was the original prototype for everything that came after &mdash; the proof that you can build
+            a studio out of nothing but obsession and resourcefulness.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-tag">Backpack Broadcasting &mdash; 2003&ndash;2016</div>
+          <div class="tl-title">Guerrilla Documentary Filmmaking</div>
+          <p>Invented a methodology called <strong>Backpack Broadcasting</strong> &mdash; guerrilla documentary
+            filmmaking with nothing but a camera on my back. Traveled past FARC and paramilitary forces in Colombia to
+            sit with Mama Ramon, a Kogi/Wiwa spiritual elder. Documented the Bauls of Bengal in the Himalayas. Sat with
+            Father Thomas Berry at 92. Built BraveNewEarth.com. My documentary <em>Dance With Destiny</em> was featured
+            in <em>Earth Odyssey Magazine</em>. Produced field work for Quantum Shift TV and served as a video
+            journalist with Red Horse TV.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-tag">The Ranch Years &mdash; 2017&ndash;2025</div>
+          <div class="tl-title">Immersion Journalism From the Inside</div>
+          <p><strong>Canon Blanco Ranch</strong> &mdash; 90,000-acre cattle operation, Kroenke Ranches, New Mexico.
+            <strong>Rogue Kiwi Ranch</strong> &mdash; 12-acre boutique vineyard on the Rogue River, Oregon, four years.
+            <strong>Wintoon</strong> &mdash; start-up hunting lodge in the Catskills, where I sent an application for a
+            position that did not exist and the owners created one. <strong>Georgetown University Calcagnini
+              Contemplative Center</strong> &mdash; 55 acres, Virginia Blue Ridge, current role.
+          </p>
+          <p>These were not detours from storytelling. They were immersion journalism of the deepest kind &mdash; years
+            spent inside the systems I had been documenting from the outside.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-tag">The AI Turn &mdash; 2024&ndash;Present</div>
+          <div class="tl-title">Full Circle: Back to the Airstream Mindset</div>
+          <p>Eighteen months of deep, daily AI-native creation. Not dabbling. Building.</p>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="num">150+</div>
+          <div class="lbl">AI tools pressure-tested</div>
+        </div>
+        <div class="stat">
+          <div class="num">2</div>
+          <div class="lbl">Apps on the App Store</div>
+        </div>
+        <div class="stat">
+          <div class="num">5+</div>
+          <div class="lbl">GenAI video platforms</div>
+        </div>
+        <div class="stat">
+          <div class="num">1</div>
+          <div class="lbl">Humanitarian app in dev</div>
+        </div>
+      </div>
+      <p>I did not learn AI in a classroom. I learned it the same way I learned filmmaking &mdash; in the Airstream. By
+        tearing it apart and rebuilding it.</p>
+
+      <div class="work-showcase">
+        <h4>See the Work</h4>
+        <div class="work-links">
+          <a class="work-link" href="https://www.youtube.com/watch?v=ilSHRREi_as" target="_blank" rel="noopener">Demo
+            Reel <span>YouTube</span></a>
+          <a class="work-link" href="https://vimeo.com/50351124" target="_blank" rel="noopener">Living The Good Life
+            <span>Vimeo</span></a>
+          <a class="work-link" href="https://vimeo.com/251758327" target="_blank" rel="noopener">Hunt Gather Cook
+            <span>Vimeo</span></a>
+          <a class="work-link" href="https://www.youtube.com/watch?v=miraywnpgjI" target="_blank" rel="noopener">Heaven
+            On Earth <span>YouTube</span></a>
+          <a class="work-link" href="https://vimeo.com/84980795" target="_blank" rel="noopener">Lexicon of
+            Sustainability <span>Vimeo</span></a>
+          <a class="work-link" href="https://bravenewearth.github.io/echood.coloring.adventures/" target="_blank"
+            rel="noopener">Ecohood Coloring Adventures <span>Web</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>What I Am Building Now</h2>
+      <h3>PermiePad</h3>
+      <p><strong>PermiePad</strong> is a first-of-its-kind spatial computing platform built at the intersection of
+        regenerative land use, permaculture design principles, and on-device AI. It fuses spatial intelligence,
+        proprietary local-first AI, and immersive
+        visualization into a native iPad experience that transforms how people see, understand, and design the land
+        beneath their feet &mdash; without ever touching the cloud. It is a humanitarian tool that democratizes
+        ecological design knowledge for communities who need it most.</p>
+
+      <h3>The Ecohood Universe</h3>
+      <p>Twenty years ago in Prescott, Arizona, I was the filmmaker and storyteller alongside permaculture activist
+        Andrew Millison as he launched one of the first EcoHood concepts in the country. <a
+          href="https://www.yesmagazine.org/issue/issues-5000-years-of-empire/2006/05/11/prescott-arizona-ecohood-ideas-take-root-in-older-neighborhoods"
+          target="_blank" rel="noopener"><em>YES! Magazine</em> covered the story</a>. In 2013, we submitted our <a
+          href="https://issuu.com/bravenewearth/docs/hypervillage" target="_blank" rel="noopener">HyperVillage
+          concept</a> to the Buckminster Fuller Challenge &mdash; a model for revitalizing rural life that merges
+        self-reliant, artisanal traditions with high technology. I have been developing that vision ever since &mdash;
+        and now, for the first time, AI tools make it possible to produce at scale what once required a full studio.</p>
+      <p><strong>Ecohood Coloring Adventures</strong> is a published children's book series (three books) featuring five
+        original characters who teach kids ages 5&ndash;11 about regenerative neighborhood design through story,
+        science, and art. Every visual was created using AI-native tools. The series is also the foundation for a
+        <strong>proposed Ecohood animated series</strong> &mdash; a Netflix-style show using AI-generated animation to
+        bring regenerative community concepts to a global audience.
+      </p>
+
+      <div class="eco-showcase">
+        <h4>Meet the Ecohood Crew</h4>
+        <p style="font-size:0.88em;color:rgba(240,236,228,0.55);margin-top:-8px;margin-bottom:12px">Children&rsquo;s
+          Coloring Book Series</p>
+        <div class="eco-chars">
+          <div class="eco-char">
+            <div class="name">Zara Seed Saver</div>
+            <div class="role">Agricultural Conservationist, 11</div>
+          </div>
+          <div class="eco-char">
+            <div class="name">Kai Sunspark</div>
+            <div class="role">Solar Energy Specialist, 7</div>
+          </div>
+          <div class="eco-char">
+            <div class="name">Luna Starbug</div>
+            <div class="role">Insect Researcher, 7</div>
+          </div>
+          <div class="eco-char">
+            <div class="name">Mandy Rootwhisper</div>
+            <div class="role">Nature Guardian, 9</div>
+          </div>
+          <div class="eco-char">
+            <div class="name">River Wavewalker</div>
+            <div class="role">Water Keeper &amp; Artist, 8</div>
+          </div>
+        </div>
+        <p style="font-size:0.9em;color:rgba(240,236,228,0.55);margin-bottom:0">Three Coloring Books Published. Animated
+          series
+          in development. Every visual created with AI-native tools &mdash; a living proof of concept for what I am
+          proposing to bring to Maine Media.</p>
+      </div>
+      <p>From a 20-year concept born in the Arizona desert, to AI-generated children's books, to a proposed animated
+        series &mdash; the Ecohood universe is a case study in exactly the kind of AI-native storytelling pipeline Maine
+        Media should be teaching.</p>
+    </div>
+
+    <div class="section">
+      <h2>What I Am Proposing</h2>
+      <p>Maine Media has been the gold standard for visual storytelling education for 50 years. You have trained
+        photographers who see, filmmakers who feel, writers who cut to the bone. But the tectonic plates are shifting.
+        The question is not <em>whether</em> AI will transform storytelling education &mdash; it is whether the
+        institutions that shaped the art form will <strong>lead</strong> that transformation or be reshaped by it.</p>
+      <p style="font-size:1.1em;font-weight:600;color:var(--gold)">I want to help you lead it. Here is what I bring:</p>
+
+      <div class="offer" data-num="1">
+        <h4>AI Workflow Expertise &mdash; Battle-Tested, Not Theoretical</h4>
+        <p>150+ AI tools tested in real production contexts. Runway, Kling, Veo3, Higgsfield, Flova, Midjourney, and
+          dozens more. I know which tools enhance authentic storytelling and which produce slick emptiness. I can help
+          your faculty and students navigate this landscape with the discernment Maine Media is known for.</p>
+      </div>
+      <div class="offer" data-num="2">
+        <h4>A Bridge Between Craft and Technology</h4>
+        <p>VFS-trained cinematography and editing foundations. A decade of subject-matter depth from managing ranches
+          and estates. And fluency in the AI tools rewriting the rules. The intersection of all three is exactly where
+          your students need guidance.</p>
+      </div>
+      <div class="offer" data-num="3">
+        <h4>Workshop &amp; Curriculum Development</h4>
+        <p>AI-assisted documentary filmmaking. Generative video production. AI-native children's media (the Ecohood
+          pipeline as live case study). Spatial computing for creative applications. Ethics and aesthetics of AI in
+          visual media. Standalone workshops or integrated modules within existing programs.</p>
+      </div>
+      <div class="offer" data-num="4">
+        <h4>Living Case Studies &mdash; Work That Is Actually Shipping</h4>
+        <p>PermiePad, the Ecohood animated series, the coloring book franchise, two apps on the App Store &mdash;
+          real-time, in-progress projects demonstrating AI integration at every production stage. Students learn from
+          work that exists in the world, not slide decks.</p>
+      </div>
+      <div class="offer" data-num="5">
+        <h4>Campus Stewardship</h4>
+        <p>This is the part that makes this proposal unlike anything on your desk. I am also a property manager with 20+
+          years maintaining facilities, grounds, and landscapes at the highest standards. Electrical, plumbing,
+          carpentry, HVAC, irrigation, vehicles, vendors, guest services &mdash; from 12 to 90,000 acres. Kroenke
+          Ranches nicknamed me "MacGyver." Georgetown University trusts me with a 55-acre retreat center right now. I
+          could contribute meaningfully to your 20-acre campus <em>while</em> advancing your creative programming. Two
+          roles. One person. Zero compromise on either.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>The Ask</h2>
+      <div class="ask">
+        <h4>Option A: Resident Artist-Caretaker</h4>
+        <p>A hybrid role combining campus stewardship with creative programming. Housing on or near campus in exchange
+          for property maintenance and AI-focused workshop development. Maine Media gains a skilled facilities
+          contributor and an AI-native creative practitioner &mdash; at minimal financial cost. My wife Tarini brings 30
+          years in the nutritional supplement industry plus yoga and KenStretch certifications. Our estate-trained dog
+          Juno completes the team.</p>
+      </div>
+      <div class="ask">
+        <h4>Option B: Community Connection</h4>
+        <p>If a formal arrangement is not feasible now, I am seeking an introduction to anyone in the
+          Rockport&ndash;Camden&ndash;Rockland corridor with housing available &mdash; cottage, ADU, caretaker setup
+          &mdash; in exchange for skilled property work. I would then be available to Maine Media on a consulting or
+          adjunct basis for AI programming.</p>
+      </div>
+      <p>In either case: impeccable references from Kroenke Ranches, Georgetown University, and private estate owners
+        spanning a decade.</p>
+    </div>
+
+    <div class="section" style="border-bottom:none">
+      <h2>Why Rockport. Why Now.</h2>
+      <p>I have managed ranches in the high desert, vineyards on the Rogue River, retreat centers in the Blue Ridge. I
+        have traveled past guerrilla forces in Colombia to sit with Indigenous elders. I loaded nuclear warheads on
+        fighter jets at 18 and had the wisdom to walk away. I won a film school scholarship on the third try from inside
+        a gutted Airstream. I created job positions that did not exist until I showed up.</p>
+      <p>I am 60 years old. Everything I have done &mdash; the documentary work, the ranch years, the AI deep-dive, the
+        Ecohood universe I have been building for two decades &mdash; all of it was preparation for this next chapter.
+      </p>
+      <div class="pull">
+        Maine Media has spent 50 years teaching people to see.<br>
+        I have spent 25 years learning to see differently.<br><br>
+        <strong>Let us build something together.</strong>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="name">Bruce Weaver</div>
+    <div class="roles">Earth Steward &bull; Field Storyteller &bull; AI-Native Creator</div>
+    <div class="contact-line">
+      <a href="mailto:dharmadogpictures@gmail.com">dharmadogpictures@gmail.com</a> &nbsp;&bull;&nbsp; (541) 630-0049
+    </div>
+    <div class="sign-off">"The people who are crazy enough to think they can change the world are the ones who do."
+    </div>
+  </div>
+
+</body>
+
+</html>
